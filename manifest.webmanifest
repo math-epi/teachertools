@@ -1,0 +1,17 @@
+{
+ "id": "./",
+ "name": "羅東高中教師工具箱",
+ "short_name": "教師工具箱",
+ "description": "調課小幫手、座位表、學校訊息小幫手，一個入口全部打開。",
+ "lang": "zh-Hant",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "theme_color": "#0b1220",
+ "background_color": "#0b1220",
+ "icons": [
+  {"src": "icon-192.png?v=1", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png?v=1", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
