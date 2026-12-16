@@ -51,6 +51,16 @@ ol{padding:8px 12px 8px 32px;border:1px solid rgba(56,189,248,.3);border-radius:
 footer{font-size:13px;color:#64748b;text-align:center;line-height:1.7}
 .mk-sign{text-align:right;font-size:12px;color:#94a3b8;letter-spacing:.5px;margin-top:14px;padding-bottom:env(safe-area-inset-bottom)}
 .inst,#qrBox{width:100%;max-width:760px;margin:0 auto}
+#updates{width:100%;max-width:760px;margin:0 auto;border-radius:14px;padding:14px 18px 16px;background:linear-gradient(135deg,#0f1b33,#1e293b);border:1px solid rgba(56,189,248,.35)}
+#updates h2{font-size:17px;font-weight:800;color:#fff;letter-spacing:1px;margin-bottom:8px}
+#updates ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+#updates li{display:flex;gap:12px;font-size:14.5px;line-height:1.6;color:#cbd5e1}
+#updates li i{font-style:normal}
+#updates li span{flex:none;min-width:3.2em;color:#fbbf24;font-weight:700;font-variant-numeric:tabular-nums}
+.fbrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(148,163,184,.35);font-size:14px;color:#94a3b8}
+.fb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:999px;background:#1c1917;border:1.5px solid #fbbf24;color:#fde68a;font-size:15.5px;font-weight:700;text-decoration:none}
+.fb:hover{background:#292524}
+.fb:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
 /* 平板：兩個一排；電腦：四個一排，多出來的工具也會置中 */
 @media(min-width:600px){.card{flex-basis:calc(50% - 8px)}}
 @media(min-width:960px){.card{flex-basis:calc(25% - 12px)}.btn{font-size:17px;letter-spacing:.5px;padding:12px 10px}.desc{font-size:14.5px}}
@@ -87,6 +97,20 @@ footer{font-size:13px;color:#64748b;text-align:center;line-height:1.7}
  </div>
  <div class="card"> <a class="btn" href="https://script.google.com/a/macros/ldsh.ilc.edu.tw/s/AKfycbyxClJMH_LrIytAas9M_4_THx9esILyuf7VkyxgFwx3CGCSD6kIDKLDosOoDLra0oeO/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>課堂工具</a> <div class="desc">隨機點名、分組、計時器、轉盤、計分板，選班級就帶入名單，適合上課投影。<br><a class="mini" href="class/">📲 單獨安裝課堂工具</a></div> </div>
 </main>
+
+<section id="updates">
+ <h2>🆕 最近更新</h2>
+ <ul>
+<!-- ▼▼ 最近更新：新的寫在最上面，一行一則（格式：<li><span>日期</span><i>內容</i></li>） ▼▼ -->
+<li><span>12/16</span><i>新增「意見回饋」按鈕，問題和新點子都可以告訴我</i></li>
+<li><span>12/15</span><i>每個工具都可以單獨安裝到手機或電腦</i></li>
+<li><span>12/15</span><i>課堂工具的班級名單每小時自動跟全校名條同步</i></li>
+<li><span>12/14</span><i>調課小幫手：手機版面，也會避開學校行事曆的假日和段考</i></li>
+<li><span>12/14</span><i>新工具上線：學校訊息小幫手、課堂工具</i></li>
+<!-- ▲▲ 最近更新到這裡 ▲▲ -->
+ </ul>
+ <div class="fbrow">工具有問題、想要新功能或新工具，都歡迎告訴我。<a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSfWjrp0KR7FyaIDWi6VKcRPHVMUZRtnEBgAJ6qOY6caCRs-Bw/viewform" target="_blank" rel="noopener">💬 意見回饋</a></div>
+</section>
 
 <section class="inst" id="qrBox">
  <div class="qr"><svg role="img" aria-label="工具箱網址的 QR code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#0b1220" d="M0 0.5h7m1 0h2m3 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h7m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h4m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h1m2 0h1m1 0h2m2 0h1m-21 1h1m1 0h2m1 0h3m2 0h3m1 0h1m2 0h2m3 0h1m2 0h1m1 0h2m-29 1h2m6 0h2m1 0h1m2 0h1m1 0h7m1 0h1m3 0h1m-29 1h1m3 0h7m2 0h2m2 0h1m2 0h4m2 0h2m-28 1h3m1 0h2m1 0h1m4 0h5m1 0h5m1 0h1m3 0h1m-29 1h1m1 0h1m1 0h1m1 0h1m6 0h1m1 0h3m2 0h1m4 0h2m-27 1h4m3 0h1m1 0h1m1 0h6m2 0h1m2 0h1m3 0h3m-29 1h2m1 0h1m2 0h1m1 0h1m5 0h1m2 0h6m3 0h3m-26 1h1m1 0h1m1 0h2m1 0h2m2 0h3m6 0h2m2 0h1m-27 1h1m1 0h1m1 0h2m7 0h1m4 0h3m2 0h2m1 0h1m-27 1h1m1 0h1m1 0h1m1 0h1m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m-28 1h1m3 0h1m1 0h3m1 0h3m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-23 1h1m3 0h1m1 0h1m3 0h1m2 0h3m3 0h1m2 0h1m-26 1h3m1 0h4m4 0h1m1 0h12m-19 1h2m1 0h1m1 0h1m2 0h1m3 0h1m3 0h5m-29 1h7m1 0h4m1 0h1m2 0h5m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m2 0h2m2 0h2m3 0h1m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m3 0h1m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m4 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h2m2 0h3m4 0h6m1 0h1m-28 1h7m1 0h4m2 0h1m3 0h1m1 0h2m2 0h1m2 0h1"/></svg>
