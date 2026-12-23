@@ -62,6 +62,13 @@ footer{font-size:13px;color:#64748b;text-align:center;line-height:1.7}
 .fb:hover{background:#292524}
 .fb:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
 .card[hidden]{display:none!important}
+/* 開關頁關著的工具：灰色「未開放」預告卡，點不進去 */
+.card{position:relative}
+.card.soon>*{filter:grayscale(1);opacity:.5}
+.card.soon .btn{cursor:default;box-shadow:none}
+.card.soon .btn:hover{transform:none;box-shadow:none}
+.card.soon .mini,.card.soon .sd a{display:none}
+.card.soon::before{content:"未開放";position:absolute;z-index:1;top:-9px;right:10px;padding:1px 10px;border-radius:999px;background:#475569;color:#f1f5f9;font-size:12px;font-weight:700;letter-spacing:1px;line-height:18px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 /* 平板：兩個一排；電腦：四個一排，多出來的工具也會置中 */
 @media(min-width:600px){.card{flex-basis:calc(50% - 8px)}}
 @media(min-width:960px){.card{flex-basis:calc(25% - 12px)}.btn{font-size:17px;letter-spacing:.5px;padding:12px 10px}.desc{font-size:14.5px}}
@@ -98,7 +105,7 @@ footer{font-size:13px;color:#64748b;text-align:center;line-height:1.7}
   <a class="btn" href="https://docs.google.com/spreadsheets/d/1ynBetwcVaG7xd0Om2i2uI_0ACpvYEbrtzq_ux1oH9YY/copy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>座位表</a>
   <div class="desc">選班級就有名單，可自動排座位、列印。<br><span class="tag">點了會另存一份你的副本</span></div>
  </div>
- <div class="card" data-tool="exam" hidden> <a class="btn" href="https://script.google.com/a/macros/ldsh.ilc.edu.tw/s/AKfycbwDl0XZc1y9IDNJl1hZSrI6p704Jrq032dFkKDSsEa-qYN7smKtDjfLtbgZ69gOoclz/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 13l2 2 4-4M9 18h6"/></svg>監考與行事曆提醒</a> <div class="desc">學校行事曆和自己的監考場次一次看，也能加到手機日曆。<br><a class="mini" href="exam/">📲 單獨安裝監考與行事曆提醒</a></div> </div>
+ <div class="card soon" data-tool="exam"> <a class="btn" data-href="https://script.google.com/a/macros/ldsh.ilc.edu.tw/s/AKfycbwDl0XZc1y9IDNJl1hZSrI6p704Jrq032dFkKDSsEa-qYN7smKtDjfLtbgZ69gOoclz/exec" tabindex="-1" aria-disabled="true" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 13l2 2 4-4M9 18h6"/></svg>監考與行事曆提醒</a> <div class="desc">學校行事曆和自己的監考場次一次看，也能加到手機日曆。<br><a class="mini" data-href="exam/" tabindex="-1" aria-disabled="true">📲 單獨安裝監考與行事曆提醒</a></div> </div>
 </main>
 
 <section id="updates">
@@ -125,11 +132,11 @@ footer{font-size:13px;color:#64748b;text-align:center;line-height:1.7}
 </div>
 
 <script>
-/* 工具開關：顯示哪些工具，由「教師工具箱開關」頁決定；順序也照開關頁；讀不到設定時照上面卡片預設（有 hidden 的不顯示）。新工具的卡片要加 hidden，開關頁打開才會顯示 */
+/* 工具開關：開關頁打開的工具正常顯示；關著的工具顯示成灰色「未開放」預告卡（拿掉連結，點不進去）；順序照開關頁。讀不到設定時照上面卡片預設。新工具的卡片要加 class="soon"、連結改成 data-href，開關頁打開才會變正常 */
 (function(){var URL='https://script.google.com/macros/s/AKfycbwX6hA8cYDB4CLhcLnMegVsTS3-iSI_CixlBxzLwHYDMd1CGLVWxHkRlUaBUkTBFaYV/exec?json=1',K='ttcfg1';
 function apply(c){if(!c||!c.on)return;var on={};c.on.forEach(function(i){on[i]=1;});
 var els=[].slice.call(document.querySelectorAll('[data-tool]'));
-els.forEach(function(el){el.hidden=!on[el.getAttribute('data-tool')];});
+els.forEach(function(el){el.hidden=false;var off=!on[el.getAttribute('data-tool')];el.classList.toggle('soon',off);[].slice.call(el.querySelectorAll('a')).forEach(function(a){if(off){if(a.hasAttribute('href')){a.setAttribute('data-href',a.getAttribute('href'));a.removeAttribute('href');}a.setAttribute('tabindex','-1');a.setAttribute('aria-disabled','true');}else{if(a.hasAttribute('data-href')){a.setAttribute('href',a.getAttribute('data-href'));a.removeAttribute('data-href');}a.removeAttribute('tabindex');a.removeAttribute('aria-disabled');}});});
 (c.order||[]).forEach(function(i){els.forEach(function(el){if(el.getAttribute('data-tool')===i)el.parentNode.appendChild(el);});});}
 try{apply(JSON.parse(localStorage.getItem(K)));}catch(e){}
 if(window.fetch)fetch(URL,{cache:'no-store'}).then(function(r){return r.json();}).then(function(c){apply(c);try{localStorage.setItem(K,JSON.stringify(c));}catch(e){}}).catch(function(){});
