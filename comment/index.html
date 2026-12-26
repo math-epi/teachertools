@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安裝期末評語小幫手｜羅東高中教師工具箱</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="期末評語">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// 從桌面或主畫面圖示打開時，直接進入工具
+(function(){var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(sa||/[?&]launch=1/.test(location.search)){document.documentElement.className='launching';location.replace('https://script.google.com/a/macros/ldsh.ilc.edu.tw/s/AKfycbzmKISjqqP4MLjNS7zB6lB0R8g6paqVbDpM9XB1eTsdrt_gZXC3_5afcYFMqDWS_b6h/exec');}})();
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0b1220}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#e2e8f0;min-height:100vh;
+ background:radial-gradient(1200px 500px at 50% -10%,rgba(56,189,248,.16),transparent 60%),#0b1220;
+ padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+.launching .wrap{display:none}.launching .opening{display:flex}
+.opening{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-size:16px;color:#cbd5e1}
+.opening img{width:84px;height:84px;border-radius:19px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;gap:14px;padding:6px 0 2px}
+header img{width:64px;height:64px;border-radius:15px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+h1{font-size:clamp(22px,5vw,28px);line-height:1.25;color:#fff;letter-spacing:1px}
+.sub{font-size:14.5px;color:#94a3b8;margin-top:3px;line-height:1.6}
+.box{border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,#0f1b33,#1e293b);border:1px solid rgba(56,189,248,.3);display:flex;flex-direction:column;gap:10px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:12px 18px;border:0;border-radius:12px;cursor:pointer;
+ background:linear-gradient(135deg,#0284c7,#0c4a6e);color:#fff;font:700 18px/1.2 inherit;font-family:inherit;letter-spacing:1px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.go[hidden]{display:none}
+.go:hover{filter:brightness(1.08)}
+.go:focus-visible,.open:focus-visible,.back:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.msg{font-size:14.5px;line-height:1.75;color:#cbd5e1}
+.msg b{color:#7dd3fc}
+.ok{color:#86efac;font-weight:700}
+ol{padding:8px 12px 8px 32px;border:1px solid rgba(56,189,248,.3);border-radius:10px;font-size:14.5px;line-height:1.8}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.open,.back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:700;color:#e2e8f0;border:1px solid rgba(148,163,184,.45)}
+.open{flex:1}
+.back{color:#94a3b8;font-weight:500}
+.qr{display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.7;color:#cbd5e1}
+.qr svg{flex:none;width:108px;height:108px;background:#fff;border-radius:8px;padding:6px}
+.u{color:#94a3b8;word-break:break-all}
+footer{font-size:13px;color:#64748b;text-align:center;line-height:1.7}
+.mk-sign{text-align:right;font-size:12px;color:#94a3b8;letter-spacing:.5px;margin-top:14px;padding-bottom:env(safe-area-inset-bottom)}
+</style>
+</head>
+<body>
+<div class="opening"><img src="icon-192.png?v=1" alt=""><div>正在打開期末評語小幫手…</div><a class="open" href="https://script.google.com/a/macros/ldsh.ilc.edu.tw/s/AKfycbzmKISjqqP4MLjNS7zB6lB0R8g6paqVbDpM9XB1eTsdrt_gZXC3_5afcYFMqDWS_b6h/exec" style="flex:none">沒有自動打開就按這裡</a></div>
+<div class="wrap">
+<header>
+ <img src="icon-192.png?v=1" alt="">
+ <div><h1>期末評語小幫手</h1><div class="sub">導師幫自己班的學生挑評語，三欄都能改字，全班一次複製貼到學校系統。</div></div>
+</header>
+
+<section class="box" aria-live="polite">
+ <button class="go" id="go" type="button" hidden>⬇ 一鍵安裝期末評語小幫手</button>
+ <div class="msg" id="msg">正在確認這個瀏覽器能不能直接安裝…</div>
+ <div id="steps"></div>
+</section>
+
+<div class="row">
+ <a class="open" href="https://script.google.com/a/macros/ldsh.ilc.edu.tw/s/AKfycbzmKISjqqP4MLjNS7zB6lB0R8g6paqVbDpM9XB1eTsdrt_gZXC3_5afcYFMqDWS_b6h/exec" target="_blank" rel="noopener">先不安裝，直接打開 ↗</a>
+ <a class="back" href="../">← 教師工具箱</a>
+</div>
+
+<section class="box">
+ <div class="qr"><svg role="img" aria-label="這個安裝頁的 QR code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#0b1220" d="M4 4.5h7m1 0h6m1 0h6m1 0h1m1 0h2m2 0h1m1 0h7m-37 1h1m5 0h1m5 0h2m4 0h1m2 0h1m3 0h4m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h6m1 0h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m2 0h4m1 0h1m4 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m3 0h1m6 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m1 0h2m1 0h1m3 0h1m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m1 0h2m1 0h1m6 0h4m1 0h1m1 0h1m-28 1h7m1 0h2m1 0h2m4 0h2m2 0h1m1 0h1m6 0h2m3 0h1m-36 1h1m5 0h1m4 0h1m2 0h1m2 0h1m3 0h7m1 0h1m3 0h1m-35 1h1m1 0h2m1 0h3m1 0h3m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2m3 0h1m2 0h4m-37 1h1m1 0h1m2 0h1m4 0h2m2 0h4m1 0h5m2 0h1m1 0h1m1 0h1m4 0h2m-35 1h2m1 0h2m1 0h3m2 0h1m1 0h6m1 0h5m2 0h4m1 0h1m1 0h1m-37 1h4m4 0h2m8 0h1m1 0h1m2 0h1m4 0h2m1 0h1m1 0h2m-35 1h2m2 0h1m1 0h1m1 0h1m1 0h3m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m-37 1h1m6 0h1m2 0h2m3 0h3m2 0h1m7 0h4m4 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h3m1 0h2m2 0h3m1 0h1m1 0h1m1 0h1m-37 1h1m2 0h2m4 0h1m1 0h2m2 0h1m1 0h1m7 0h1m2 0h2m1 0h1m1 0h2m-34 1h4m1 0h2m2 0h5m3 0h1m2 0h4m1 0h2m2 0h3m2 0h2m-37 1h3m1 0h2m3 0h1m1 0h1m4 0h1m3 0h4m3 0h1m3 0h1m1 0h1m2 0h1m-37 1h1m5 0h1m1 0h2m1 0h5m3 0h2m1 0h5m2 0h6m1 0h1m-37 1h6m1 0h2m1 0h1m3 0h2m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-31 1h1m2 0h2m2 0h4m1 0h1m2 0h1m2 0h2m2 0h3m1 0h1m4 0h3m-37 1h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m7 0h2m1 0h1m1 0h1m5 0h1m3 0h2m-37 1h1m1 0h1m1 0h3m1 0h2m5 0h3m4 0h3m1 0h1m1 0h2m3 0h4m-37 1h2m1 0h2m3 0h1m1 0h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m-31 1h1m1 0h2m1 0h2m1 0h4m1 0h5m3 0h2m3 0h3m1 0h4m1 0h2m-37 1h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h2m-37 1h1m1 0h1m1 0h1m1 0h2m7 0h1m4 0h1m1 0h2m1 0h12m-29 1h1m1 0h1m8 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-36 1h7m1 0h2m1 0h1m6 0h1m2 0h1m3 0h2m1 0h1m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m1 0h1m1 0h4m3 0h1m1 0h4m1 0h1m3 0h1m3 0h1m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m3 0h8m1 0h3m-37 1h1m1 0h3m1 0h1m1 0h2m3 0h4m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h1m2 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m-37 1h1m5 0h1m1 0h2m1 0h2m2 0h8m1 0h1m1 0h5m5 0h1m-37 1h7m2 0h3m1 0h2m1 0h1m1 0h2m2 0h1m1 0h2m4 0h1m1 0h5"/></svg>
+
+ <div>想裝到手機？用手機相機掃這個 QR code，再按上面的安裝按鈕。<br><span class="u">https://math-epi.github.io/teachertools/comment/</span></div></div>
+</section>
+
+<footer>導師專用，要用學校 Google 帳號（@ldsh.ilc.edu.tw）登入。<br>第一次按「確認帳號」就會進自己的班；沒有帶出班級時，再選班級送出申請。</footer>
+<div class="mk-sign">設計製作：<b>@math.epi</b></div>
+</div>
+
+<script>
+{
+const NAME='期末評語小幫手';
+const $=id=>document.getElementById(id);
+const go=$('go'),msg=$('msg'),steps=$('steps');
+const ua=navigator.userAgent;
+const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/.test(ua);
+const inApp=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+const isEdge=/Edg\//.test(ua);
+const isChromium=!!window.chrome||/CriOS|Chrome\//.test(ua);
+const isFirefox=/Firefox|FxiOS/.test(ua);
+const isMacSafari=!isIOS&&/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Edg|Firefox/.test(ua);
+let ev=null,shown=false;
+const done='<span class="ok">✅ 安裝好了！</span>之後從桌面或主畫面的「'+'期末評語'+'」圖示打開就好。';
+const say=(html,list)=>{msg.innerHTML=html;steps.innerHTML=list?'<ol>'+list.map(s=>'<li>'+s+'</li>').join('')+'</ol>':'';};
+function fallback(){
+  if(shown||ev)return;
+  if(inApp){const u=location.href.split('#')[0];
+    say('你現在是在 LINE 或其他 App 裡面開的，這裡沒辦法安裝。<br><a href="'+(u.includes('?')?u+'&':u+'?')+'openExternalBrowser=1" style="color:#7dd3fc">改用瀏覽器打開 ↗</a>，再按安裝。');return;}
+  if(isIOS){say('iPhone、iPad 沒有一鍵安裝，照下面做也只要幾秒：',['用 <b>Safari</b> 打開這一頁','點下方的 <b>分享</b> 按鈕（方框加向上箭頭；新版在 ⋯ 裡）','往下滑，選 <b>「加入主畫面」</b>，再按 <b>「新增」</b>']);return;}
+  if(isMacSafari){say('Mac 的 Safari 這樣裝：',['點上方選單 <b>「檔案」</b>','選 <b>「加入 Dock」</b>，再按 <b>「加入」</b>']);return;}
+  if(isFirefox){say('Firefox 不能安裝網頁，請改用 <b>Chrome</b> 或 <b>Edge</b> 打開這一頁，就會出現一鍵安裝按鈕。');return;}
+  if(isEdge){say('沒有出現安裝按鈕的話，可以從選單安裝（如果已經裝過，就不會再出現按鈕）：',['點右上角 <b>⋯</b>','選 <b>「應用程式」</b> → <b>「將此網站安裝為應用程式」</b>']);return;}
+  if(isChromium){say('沒有出現安裝按鈕的話，可以從選單安裝（如果已經裝過，就不會再出現按鈕）：',['點右上角 <b>⋮</b>',isAndroid?'選 <b>「加到主畫面」</b> → <b>「安裝」</b>':'選 <b>「投放、儲存及分享」</b> → <b>「安裝頁面為應用程式」</b>']);return;}
+  say('這個瀏覽器沒辦法直接安裝，建議改用 <b>Chrome</b> 或 <b>Edge</b> 打開這一頁。');
+}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();ev=e;shown=true;go.hidden=false;
+  say('按一下就會裝好，電腦桌面或手機主畫面會出現「期末評語」，點它就直接打開'+NAME+'。');
+});
+go.addEventListener('click',async()=>{
+  if(!ev)return;ev.prompt();
+  const r=await ev.userChoice.catch(()=>({outcome:'dismissed'}));
+  ev=null;go.hidden=true;
+  if(r.outcome==='accepted')say(done);else{shown=false;fallback();}
+});
+window.addEventListener('appinstalled',()=>{go.hidden=true;say(done);});
+setTimeout(fallback,(isChromium&&!isIOS&&!inApp)?2500:0);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
